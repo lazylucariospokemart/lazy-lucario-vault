@@ -12,5 +12,9 @@
   "printing": "Holofoil",
   "qty": 1,
   "rarity": "Ultra Rare",
-  "set": "SWSH: Crown Zenith: Galarian Gallery"
+  "set": "SWSH: Crown Zenith: Galarian Gallery",
+  "sold": true,
+  "soldAt": "2026-11-28T18:00:00.000Z",
+  "soldPrice": 18.51,
+  "soldVia": "show"
 }
