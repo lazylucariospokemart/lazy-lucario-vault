@@ -1,0 +1,4 @@
+{
+ "on": true,
+ "notify": "https://vault-orders.lazylucariospokemart28.workers.dev/notify"
+}

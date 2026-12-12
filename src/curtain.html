@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lazy Lucario Vault</title>
+<meta name="description" content="Lazy Lucario Vault is closed while we upgrade your shopping experience. Leave your email and we'll tell you the moment it reopens.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f4f3fb; --surface:#ffffff; --surface-2:#eeedf7; --line:#dcd9ec;
+  --fg:#17142e; --muted:#67638a; --accent:#5b3df5; --accent-2:#e0477a; --accent-fg:#ffffff;
+  --up:#0f8a5f; --down:#c7383f; --warn:#b06d12;
+  --foil:conic-gradient(from 200deg at 50% 50%,#6ee7f9,#a78bfa,#f9a8d4,#fde68a,#86efac,#6ee7f9);
+  --glow:0 20px 60px -20px rgba(91,61,245,.45);
+  --curtain-a:#4a2fd6; --curtain-b:#2f1c9a; --foil-op:.38;
+  --display:"Unbounded","Manrope",system-ui,sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a0916; --surface:#161330; --surface-2:#1f1b3f; --line:#2b2650;
+  --fg:#f1efff; --muted:#9b96c2; --accent:#9d8cff; --accent-2:#ff6fa3; --accent-fg:#0a0916;
+  --up:#3fd49a; --down:#ff7b82; --warn:#f3b652;
+  --glow:0 20px 60px -20px rgba(157,140,255,.5);
+  --curtain-a:#3a2a9c; --curtain-b:#1d1460; --foil-op:.28; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0);background-size:26px 26px;
+  display:grid;place-items:center;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+
+.stage{position:relative;width:min(100%,640px);border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--glow)}
+.stage::before{content:"";position:absolute;inset:-40%;background:var(--foil);filter:blur(70px) saturate(1.2);opacity:var(--foil-op);pointer-events:none}
+
+/* the curtain: a pleated valance across the top with two drapes tied back */
+.curtain{position:relative;height:118px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,var(--curtain-a) 0 22px,var(--curtain-b) 22px 44px);
+  border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#6ee7f9,#a78bfa,#f9a8d4,#fde68a) 1}
+.curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%,rgba(0,0,0,.28))}
+.rod{position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(180deg,#fde68a,#c8961e);z-index:2}
+.sign{position:absolute;left:50%;top:50%;transform:translate(-50%,-42%) rotate(-2deg);z-index:3;
+  background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:9px 16px 9px 14px;
+  font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:9px;box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}
+.sign i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 28%,transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--warn) 8%,transparent)}}
+
+.body{position:relative;padding:30px 30px 26px;text-align:center}
+.brand{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(26px,6.2vw,40px);letter-spacing:-.03em;line-height:1.06;margin:12px 0 0;text-wrap:balance}
+h1 span{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);margin:14px auto 0;max-width:44ch;line-height:1.6}
+
+form{margin:22px auto 0;max-width:440px;text-align:left}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.row{display:flex;gap:8px}
+input[type=email]{flex:1;min-width:0;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:16px}
+input[type=email]::placeholder{color:var(--muted);opacity:.8}
+.btn{height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-fg);font-weight:700;white-space:nowrap;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fine{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.msg{font-size:13.5px;font-weight:700;margin:10px 0 0;min-height:1.4em}
+.msg.err{color:var(--down)}
+.done{margin:22px auto 0;max-width:440px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);text-align:left}
+.done b{display:block;font-family:var(--display);font-size:15px;color:var(--up);margin-bottom:4px}
+.done span{color:var(--muted);font-size:14px}
+
+.foot{position:relative;border-top:1px solid var(--line);padding:14px 30px;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;font-size:13.5px;color:var(--muted)}
+.foot a{font-weight:700;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media (max-width:480px){.body{padding:24px 18px 22px}.row{flex-direction:column}.btn{width:100%}.curtain{height:98px}.foot{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){.sign i{animation:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="curtain" aria-hidden="true">
+    <div class="rod"></div>
+    <div class="sign"><i></i>Closed for upgrades</div>
+  </div>
+
+  <div class="body">
+    <div class="brand">Lazy Lucario Vault</div>
+    <h1>We're upgrading your <span>experience</span>.</h1>
+    <p class="tag">The Vault is closed for a little while so we can make shopping here better for you. Leave your email and we'll send you one message the moment the doors reopen.</p>
+
+    <form id="f" novalidate>
+      <label for="em">Email address</label>
+      <div class="row">
+        <input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="120">
+        <button class="btn" id="go" type="submit">Notify me</button>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fine">One email when we reopen. No newsletter, and we don't share your address.</p>
+      <p class="msg err" id="msg" role="alert"></p>
+    </form>
+
+    <div class="done" id="done" hidden role="status">
+      <b>You're on the list.</b>
+      <span>We'll email <strong id="who"></strong> as soon as the Vault reopens.</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Need something in the meantime?</span>
+    <a href="https://discord.gg/PWGYVXAUZP" target="_blank" rel="noopener">Find us on Discord</a>
+  </div>
+</main>
+
+<script>
+var ENDPOINT = '__NOTIFY__';
+var f = document.getElementById('f'), em = document.getElementById('em'), go = document.getElementById('go'),
+    msg = document.getElementById('msg'), done = document.getElementById('done');
+function ok(v){
+  document.getElementById('who').textContent = v;
+  f.hidden = true; done.hidden = false;
+}
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = em.value.trim();
+  msg.textContent = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { msg.textContent = 'That email doesn’t look right. Check it and try again.'; em.focus(); return; }
+  go.disabled = true; go.textContent = 'Adding…';
+  fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, website: f.website.value }) })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); ok(v); })
+    .catch(function(){
+      go.disabled = false; go.textContent = 'Notify me';
+      msg.textContent = 'Couldn’t add you just now. Try again in a minute, or message us on Discord.';
+    });
+});
+</script>
+</body>
+</html>
